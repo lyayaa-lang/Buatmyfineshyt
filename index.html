@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Kecil Untukmu ❤️</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #faf5ff 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom Animations */
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .pulse-flower {
+            animation: pulse-gentle 3s infinite ease-in-out;
+        }
+        /* Floating items */
+        .floating-item {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 8s linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        /* Hide scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(147, 51, 234, 0.3);
+            border-radius: 10px;
+        }
+        /* QR Code Heart Shape Wrapper */
+        .qr-heart-clip {
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 selection:bg-purple-200">
+
+    <!-- Background Elements Container -->
+    <div id="floating-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Music Player Controller (Pojok Kanan Atas) -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="music-btn" class="glass-card text-purple-600 hover:text-purple-800 p-3.5 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 flex items-center justify-center focus:outline-none w-12 h-12">
+            <i id="music-icon" class="fas fa-music animate-bounce"></i>
+        </button>
+        <!-- Audio Source: Shape of My Heart - Backstreet Boys Embed Link via Archive.org / Public Audio -->
+        <audio id="bg-music" loop>
+            <source src="https://archive.org/download/backstreet-boys-shape-of-my-heart/Backstreet%20Boys%20-%20Shape%20Of%20My%20Heart.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- ================= LANDING PAGE / ENVELOPE SECTION ================= -->
+    <section id="landing-page" class="w-full max-w-md z-10 flex flex-col items-center justify-center transition-all duration-1000 transform scale-100 opacity-100">
+        
+        <!-- Buket Bunga Matahari Komposisi Estetik -->
+        <div class="relative w-72 h-72 mb-6 flex items-center justify-center pulse-flower">
+            <!-- Bunga Utama (Besar Tengah) -->
+            <div class="absolute w-40 h-40 bg-yellow-400 rounded-full shadow-md flex items-center justify-center border-4 border-amber-500 z-20">
+                <div class="w-24 h-24 bg-amber-900 rounded-full border-4 border-dashed border-amber-950 opacity-90 flex items-center justify-center">
+                    <i class="fas fa-heart text-amber-500 text-xl opacity-30"></i>
+                </div>
+                <!-- Kelopak Bunga Utama -->
+                <div class="absolute inset-0 transform rotate-12 bg-yellow-300 rounded-full -z-10 scale-105 opacity-80"></div>
+                <div class="absolute inset-0 transform rotate-45 bg-yellow-400 rounded-full -z-10 scale-100"></div>
+                <div class="absolute inset-0 transform -rotate-30 bg-yellow-300 rounded-full -z-10 scale-105 opacity-80"></div>
+            </div>
+            
+            <!-- Bunga Kedua (Sedang, Kanan Atas) -->
+            <div class="absolute top-2 right-2 w-24 h-24 bg-yellow-400 rounded-full shadow-sm flex items-center justify-center border-2 border-amber-500 z-10">
+                <div class="w-14 h-14 bg-amber-800 rounded-full"></div>
+                <div class="absolute inset-0 transform rotate-30 bg-yellow-300 rounded-full -z-10 scale-105"></div>
+            </div>
+
+            <!-- Bunga Ketiga (Kecil, Kiri Bawah) -->
+            <div class="absolute bottom-4 left-2 w-20 h-20 bg-yellow-400 rounded-full shadow-sm flex items-center justify-center border-2 border-amber-500 z-10">
+                <div class="w-10 h-10 bg-amber-800 rounded-full"></div>
+                <div class="absolute inset-0 transform rotate-15 bg-yellow-300 rounded-full -z-10 scale-105"></div>
+            </div>
+
+            <!-- Bunga Keempat (Kecil, Kanan Bawah) -->
+            <div class="absolute bottom-8 right-6 w-16 h-16 bg-yellow-400 rounded-full shadow-sm flex items-center justify-center border-2 border-amber-500 z-10">
+                <div class="w-8 h-8 bg-amber-800 rounded-full"></div>
+                <div class="absolute inset-0 transform rotate-45 bg-yellow-300 rounded-full -z-10 scale-105"></div>
+            </div>
+
+            <!-- Daun-daun Hijau Estetik -->
+            <div class="absolute bottom-12 left-16 w-12 h-20 bg-emerald-500 rounded-br-full rounded-tl-full transform -rotate-45 -z-20"></div>
+            <div class="absolute top-16 right-12 w-10 h-16 bg-emerald-600 rounded-bl-full rounded-tr-full transform rotate-45 -z-20"></div>
+
+            <!-- Amplop Digital Terselip di Buket -->
+            <div id="envelope-clickable" class="absolute bottom-6 w-44 h-28 bg-white rounded-lg shadow-2xl border-t-4 border-purple-400 flex flex-col items-center justify-center cursor-pointer transform hover:scale-110 transition-all duration-300 z-30 animate-bounce group">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-50 to-white opacity-90 rounded-lg"></div>
+                <i class="fas fa-envelope-open-text text-purple-400 text-3xl mb-1 group-hover:text-purple-600 transition-colors z-10"></i>
+                <span class="text-xs font-semibold text-purple-500 group-hover:text-purple-700 z-10 tracking-wider">BUKA SURAT</span>
+                <!-- Segel Hati Merah -->
+                <div class="absolute -top-3 bg-rose-500 text-white rounded-full w-7 h-7 flex items-center justify-center shadow-md z-20">
+                    <i class="fas fa-heart text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teks Manis Pembuka -->
+        <div class="glass-card text-center p-6 rounded-2xl shadow-xl w-11/12 border border-white">
+            <h2 class="serif-font text-2xl font-bold text-gray-800 mb-2">Hallo kakk! ✨</h2>
+            <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">
+                Aku surat kecil buat kamu lhoo. Klik amplop di atas atau tombol di bawah untuk buka ya! ❤️
+            </p>
+            <button id="open-letter-btn" class="bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:from-purple-600 hover:to-indigo-600 transform hover:-translate-y-0.5 transition-all duration-300 focus:outline-none tracking-wide text-sm">
+                <i class="fas fa-heart-open mr-2"></i> Buka Surat Sekarang
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= MAIN SURAT SECTION (HIDDEN AT START) ================= -->
+    <section id="main-letter" class="w-full max-w-xl z-10 hidden opacity-0 transform translate-y-10 transition-all duration-1000 my-4">
+        <div class="glass-card p-6 md:p-8 rounded-3xl shadow-2xl relative border border-white/80 overflow-hidden">
+            
+            <!-- Dekorasi Pojok Surat -->
+            <div class="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-purple-200 rounded-tl-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-purple-200 rounded-br-3xl pointer-events-none"></div>
+            
+            <!-- Header Surat -->
+            <div class="flex items-center justify-between border-b border-purple-100 pb-4 mb-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center shadow-sm">
+                        <i class="fas fa-sun text-amber-900 text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base">Special Letter For You</h4>
+                        <p class="text-xs text-purple-500 font-medium">Dari yang paling dramatis 🤭</p>
+                    </div>
+                </div>
+                <span class="text-xs text-gray-400 bg-white/60 px-3 py-1 rounded-full border border-gray-100">Hari Ini ✨</span>
+            </div>
+
+            <!-- Konten Utama: Efek Mengetik -->
+            <div class="min-h-[220px] md:min-h-[200px] text-gray-700 leading-relaxed text-sm md:text-base selection:bg-purple-200 whitespace-pre-line text-justify serif-font">
+                <span id="typing-text"></span><span id="cursor" class="inline-block w-2 h-5 bg-purple-500 ml-1 animate-ping"></span>
+            </div>
+
+            <!-- Pertanyaan Interaktif (Akan Muncul Setelah Efek Mengetik Selesai) -->
+            <div id="interactive-question" class="mt-8 pt-6 border-t border-purple-100 text-center opacity-0 transition-opacity duration-1000 hidden">
+                <h3 class="text-base md:text-lg font-bold text-gray-800 mb-4 flex items-center justify-center space-x-2">
+                    <i class="fas fa-star text-yellow-400 animate-spin" style="animation-duration: 4s;"></i>
+                    <span>Do you love me?</span>
+                    <i class="fas fa-star text-yellow-400 animate-spin" style="animation-duration: 4s;"></i>
+                </h3>
+                
+                <!-- Area Tombol Pilihan -->
+                <div class="relative h-20 w-full flex items-center justify-center space-x-4" id="buttons-container">
+                    <button id="btn-yes" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold py-2.5 px-8 rounded-xl shadow-md hover:from-emerald-600 hover:to-teal-600 transition-all duration-300 transform hover:scale-105 min-w-[100px] z-10">
+                        Yes! <i class="fas fa-heart ml-1 text-white"></i>
+                    </button>
+                    <button id="btn-no" class="absolute bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold py-2.5 px-8 rounded-xl shadow-md transition-all duration-200 min-w-[100px] z-20">
+                        No 🥺
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= BAGIAN QR CODE & AKSES MUDAH ================= -->
+        <div class="mt-6 text-center w-full max-w-sm mx-auto px-4">
+            <div class="glass-card p-4 rounded-2xl shadow-lg border border-white/60 flex flex-col items-center">
+                <p class="text-xs font-semibold text-purple-600 mb-2 tracking-wide flex items-center">
+                    <i class="fas fa-qrcode mr-1.5"></i> SHARE / AKSES LINK CEPAT
+                </p>
+                
+                <!-- QR Code Berbentuk Hati -->
+                <div class="relative w-28 h-28 flex items-center justify-center bg-white p-1 rounded-xl shadow-inner mb-3">
+                    <!-- Menggunakan API QR Code Generator Dinamis, otomatis mengarah ke URL halaman ini saat dibuka -->
+                    <img id="qr-image" class="w-full h-full object-cover qr-heart-clip" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://github.com" alt="QR Code Link">
+                    <!-- Overlay ikon hati kecil di tengah qr -->
+                    <div class="absolute inset-0 m-auto w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white shadow-md border-2 border-white">
+                        <i class="fas fa-heart text-[10px]"></i>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-gray-500 mb-2">Scan QR bentuk hati di atas atau salin tautan di bawah ini untuk berbagi kemurnian cinta kita!</p>
+                
+                <!-- Tombol Salin Link -->
+                <button id="copy-btn" class="bg-white/80 hover:bg-purple-50 border border-purple-200 text-purple-600 font-bold py-1.5 px-4 rounded-full text-xs transition-all duration-300 flex items-center space-x-1 shadow-sm">
+                    <i class="fas fa-link"></i>
+                    <span id="copy-btn-text">Salin Tautan Surat</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= POP-UP WINDOW / DIALOG BOX ================= -->
+    <div id="success-popup" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500 p-4">
+        <div class="glass-card bg-white p-6 md:p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center border border-white transform scale-90 transition-transform duration-500" id="popup-content">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mx-auto text-2xl mb-4 animate-bounce">
+                <i class="fas fa-heart-circle-check"></i>
+            </div>
+            <h3 class="serif-font text-xl md:text-2xl font-bold text-gray-800 mb-2">Yeayyyy! I Knew It! 💖</h3>
+            <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                Makasih banyak ya kakk udah milih <span class="font-bold text-purple-600">YES</span>! Pokoknya kita harus terus bareng-bareng, akur terus sampe besar, dan saling sayang selamanya! I love you more than words can say! 🥺✨💐
+            </p>
+            <button id="close-popup-btn" class="w-full bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-bold py-2.5 rounded-xl shadow-md hover:from-purple-600 hover:to-indigo-600 transition-all duration-300 focus:outline-none text-sm">
+                Tutup & Peluk Bersama 🤗
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // 1. Teks Pesan Yang Akan Diketik Secara Otomatis
+        const messageText = `hallo my fineshyt ✨ xixixixixi makasihhhh Uda mo tmenan SMA aku, Uda mo loversan sama akuuu hehe, Uda mo ngadepin aku yang dramatis banget ini ( aku kurangin kokkk ), Uda mo jadi MBG 🤭 hehe. Aku beruntung bangetttt xixixiixix because I got my type like you.. 
+
+Uda cakep ( jelaz ), baik ( bangett¹⁰⁰⁰ ), ga marahan, ga pernah risih sma aku, My listener when I speak ( i like it ), lucu banget tingkahnyaaa, hehehehehehhehehehe i love youuuuuu kakkkkkkk mo ak terlahir di dunia yang lain ak kek nya bakal cari cari kamu.. ( duh cegil banget😭 ), ayok kita akur sampe besarrrrrrr yaaa...... I always love youuuuuu`;
+
+        // 2. Setup Elemen DOM
+        const landingPage = document.getElementById('landing-page');
+        const mainLetter = document.getElementById('main-letter');
+        const envelopeClickable = document.getElementById('envelope-clickable');
+        const openLetterBtn = document.getElementById('open-letter-btn');
+        const typingTextSpan = document.getElementById('typing-text');
+        const cursorSpan = document.getElementById('cursor');
+        const interactiveQuestion = document.getElementById('interactive-question');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const buttonsContainer = document.getElementById('buttons-container');
+        const successPopup = document.getElementById('success-popup');
+        const popupContent = document.getElementById('popup-content');
+        const closePopupBtn = document.getElementById('close-popup-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const floatingContainer = document.getElementById('floating-container');
+        const copyBtn = document.getElementById('copy-btn');
+        const copyBtnText = document.getElementById('copy-btn-text');
+        const qrImage = document.getElementById('qr-image');
+
+        // Mengatur URL QR Code sesuai dengan link saat ini secara otomatis
+        window.addEventListener('DOMContentLoaded', () => {
+            const currentUrl = encodeURIComponent(window.location.href);
+            qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${currentUrl}`;
+        });
+
+        // 3. Generator Efek Latar Belakang (Kelopak Bunga Matahari & Balon Hati Biru/Kuning)
+        function createFloatingElements() {
+            const types = ['petal', 'heart-blue', 'heart-yellow'];
+            const chosenType = types[Math.floor(Math.random() * types.length)];
+            const element = document.createElement('div');
+            element.classList.add('floating-item');
+            
+            // Atur properti posisi acak
+            element.style.left = Math.random() * 100 + 'vw';
+            // Durasi acak antara 6 sampai 11 detik
+            const duration = Math.random() * 5 + 6;
+            element.style.animationDuration = duration + 's';
+            // Ukuran acak
+            const size = Math.random() * 16 + 12; // 12px - 28px
+            element.style.width = size + 'px';
+            element.style.height = size + 'px';
+
+            if (chosenType === 'petal') {
+                // Kelopak bunga matahari kuning oranye
+                element.style.background = 'radial-gradient(circle, #facc15 0%, #f59e0b 100%)';
+                element.style.borderRadius = '50% 0% 50% 0%';
+                element.style.transform = 'rotate(45deg)';
+            } else if (chosenType === 'heart-blue') {
+                // Balon Hati Pastel Biru
+                element.innerHTML = `<svg fill="#38bdf8" viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+            } else {
+                // Balon Hati Kuning Cerah
+                element.innerHTML = `<svg fill="#fde047" viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+            }
+
+            floatingContainer.appendChild(element);
+
+            // Bersihkan elemen setelah animasi selesai agar performa terjaga
+            setTimeout(() => {
+                element.remove();
+            }, duration * 1000);
+        }
+
+        // Jalankan interval pembuatan kelopak & balon secara berkala
+        setInterval(createFloatingElements, 4000);
+
+        // 4. Sistem Kontrol Pemutar Musik (Play/Pause)
+        let isMusicPlaying = false;
+        
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicIcon.classList.remove('fa-spin', 'text-purple-600', 'animate-bounce');
+                musicIcon.classList.add('fa-play', 'text-gray-400');
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play().then(() => {
+                    musicIcon.classList.remove('fa-play', 'text-gray-400');
+                    musicIcon.classList.add('fa-music', 'text-purple-600', 'animate-bounce');
+                    isMusicPlaying = true;
+                }).catch(err => console.log("Interaksi user diperlukan untuk memulai musik: ", err));
+            }
+        }
+
+        musicBtn.addEventListener('click', toggleMusic);
+
+        // 5. Transisi Dari Halaman Depan ke Halaman Utama Surat
+        function openLetter() {
+            // Putar musik otomatis jika belum berputar saat interaksi buka surat
+            if (!isMusicPlaying) {
+                toggleMusic();
+            }
+
+            // Animasi menghilang untuk landing page
+            landingPage.classList.remove('scale-100', 'opacity-100');
+            landingPage.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                landingPage.classList.add('hidden');
+                mainLetter.classList.remove('hidden');
+                
+                // Memicu reflow browser untuk animasi masuk halus
+                void mainLetter.offsetWidth;
+                
+                mainLetter.classList.remove('translate-y-10', 'opacity-0');
+                mainLetter.classList.add('translate-y-0', 'opacity-100');
+                
+                // Mulai efek mengetik setelah transisi wadah surat selesai
+                setTimeout(startTypingEffect, 600);
+            }, 1000);
+        }
+
+        envelopeClickable.addEventListener('click', openLetter);
+        openLetterBtn.addEventListener('click', openLetter);
+
+        // 6. Alur Efek Mengetik Otomatis (Typing Effect)
+        let charIndex = 0;
+        const typingSpeed = 35; // waktu per milidetik untuk ketukan huruf
+
+        function startTypingEffect() {
+            if (charIndex < messageText.length) {
+                typingTextSpan.textContent += messageText.charAt(charIndex);
+                charIndex++;
+                
+                // Auto scroll ke bawah perlahan jika teks melebihi ruang mobile layar kecil
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                
+                setTimeout(startTypingEffect, typingSpeed);
+            } else {
+                // Mengetik selesai, hilangkan kursor berkedip statis
+                cursorSpan.classList.remove('animate-ping');
+                cursorSpan.classList.add('hidden');
+                
+                // Munculkan blok pertanyaan interaktif (Yes / No)
+                interactiveQuestion.classList.remove('hidden');
+                void interactiveQuestion.offsetWidth;
+                interactiveQuestion.classList.remove('opacity-0');
+                interactiveQuestion.classList.add('opacity-100');
+            }
+        }
+
+        // 7. Mekanisme Tombol Berlari (Runaway Button "No")
+        function moveNoButton() {
+            // Menghitung batas maksimum pergerakan tombol di dalam area container agar tidak keluar layar
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+
+            // Menentukan posisi acak baru yang aman
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+
+            // Memastikan koordinat bernilai acak di batas penampung tombol
+            let randomX = Math.floor(Math.random() * maxX);
+            let randomY = Math.floor(Math.random() * (maxY + 40)) - 20; // Variasi vertikal sedikit lebih dinamis
+
+            // Terapkan posisi acak absolut baru
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // Menghindari pointer tikus (Laptop) dan sentuhan jari (Mobile HP)
+        btnNo.addEventListener('mouseenter', moveNoButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Mencegah klik tidak sengaja pada mobile device
+            moveNoButton();
+        });
+
+        // 8. Logika Klik Tombol "Yes" - Memicu Confetti Selebrasi & Pop-Up
+        btnYes.addEventListener('click', () => {
+            // Konfigurasi ledakan confetti warna-warni yang meriah
+            const duration = 4 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                // Membuat ledakan kertas warna dari dua sisi layar secara seimbang
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Munculkan Jendela Pop-up Ucapan Sayang
+            successPopup.classList.remove('pointer-events-none', 'opacity-0');
+            successPopup.classList.add('opacity-100');
+            popupContent.classList.remove('scale-90');
+            popupContent.classList.add('scale-100');
+        });
+
+        // 9. Tutup Pop-Up Dialog Box
+        closePopupBtn.addEventListener('click', () => {
+            successPopup.classList.remove('opacity-100');
+            successPopup.classList.add('opacity-0', 'pointer-events-none');
+            popupContent.classList.remove('scale-100');
+            popupContent.classList.add('scale-90');
+        });
+
+        // 10. Fitur Salin Tautan Ke Clipboard Untuk Pengiriman Mudah
+        copyBtn.addEventListener('click', () => {
+            const dummyUrl = window.location.href;
+            navigator.clipboard.writeText(dummyUrl).then(() => {
+                copyBtnText.textContent = "Tautan Berhasil Disalin! ✨";
+                copyBtn.classList.remove('text-purple-600', 'border-purple-200');
+                copyBtn.classList.add('text-emerald-600', 'border-emerald-300', 'bg-emerald-50');
+                
+                // Kembalikan status tombol setelah 3 detik
+                setTimeout(() => {
+                    copyBtnText.textContent = "Salin Tautan Surat";
+                    copyBtn.classList.add('text-purple-600', 'border-purple-200');
+                    copyBtn.classList.remove('text-emerald-600', 'border-emerald-300', 'bg-emerald-50');
+                }, 3000);
+            }).catch(err => {
+                console.error('Gagal menyalin tautan: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
